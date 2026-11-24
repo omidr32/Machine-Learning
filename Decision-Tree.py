@@ -185,3 +185,128 @@ print(classification_report(
     ],
     zero_division=0
 ))
+
+# ==========================================
+# Confusion Matrix
+# ==========================================
+
+os.makedirs("outputs", exist_ok=True)
+
+cm = confusion_matrix(y_test, y_pred)
+
+disp = ConfusionMatrixDisplay(
+    confusion_matrix=cm,
+    display_labels=[
+        "Low Risk",
+        "Moderate Risk",
+        "High Risk"
+    ]
+)
+
+disp.plot(cmap="Blues")
+
+plt.title("Decision Tree Confusion Matrix")
+plt.tight_layout()
+
+plt.savefig("outputs/confusion_matrix.png")
+plt.show()
+
+# ==========================================
+# Feature Importance
+# ==========================================
+
+classifier = model.named_steps["classifier"]
+
+feature_names = (
+    model.named_steps["preprocessor"]
+    .get_feature_names_out()
+)
+
+importance = pd.DataFrame({
+    "Feature": feature_names,
+    "Importance": classifier.feature_importances_
+})
+
+importance = importance.sort_values(
+    by="Importance",
+    ascending=False
+)
+
+print("\nTop 15 Important Features:")
+print(importance.head(15).to_string(index=False))
+
+importance.to_csv(
+    "outputs/feature_importance.csv",
+    index=False
+)
+
+# importance.head(15).sort_values(
+#     by="Importance"
+# ).plot(
+#     x="Feature",
+#     y="Importance",
+#     kind="barh",
+#     legend=False,
+#     figsize=(10, 7)
+# )
+
+# plt.title("Feature Importance - Decision Tree")
+# plt.tight_layout()
+
+# plt.savefig("outputs/feature_importance.png")
+# plt.show()
+
+# ==========================================
+# Save Test Predictions
+# ==========================================
+
+results = X_test.copy()
+
+results["Actual"] = y_test
+results["Predicted"] = y_pred
+
+results["Actual_Label"] = results["Actual"].map(target_names)
+results["Predicted_Label"] = results["Predicted"].map(target_names)
+
+results.to_csv(
+    "outputs/test_predictions.csv",
+    index=False
+)
+
+# ==========================================
+# Save Model
+# ==========================================
+
+joblib.dump(
+    model,
+    "outputs/decision_tree_model.pkl"
+)
+
+# ==========================================
+# Save Metrics
+# ==========================================
+
+metrics = pd.DataFrame({
+    "Metric": [
+        "Accuracy",
+        "Precision",
+        "Recall",
+        "F1 Score"
+    ],
+    "Value": [
+        accuracy,
+        precision,
+        recall,
+        f1
+    ]
+})
+
+metrics.to_csv(
+    "outputs/metrics.csv",
+    index=False
+)
+
+print("\n================================")
+print("ALL TASKS COMPLETED!")
+print("================================")
+
