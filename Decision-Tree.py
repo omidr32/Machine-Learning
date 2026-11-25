@@ -9,6 +9,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.impute import SimpleImputer
 
 from sklearn.tree import DecisionTreeClassifier
+from sklearn.tree import plot_tree
 from sklearn.metrics import (
     accuracy_score,
     precision_score,
@@ -122,7 +123,7 @@ print("Testing Samples:", len(X_test))
 model = Pipeline([
     ("preprocessor", preprocessor),
     ("classifier", DecisionTreeClassifier(
-        criterion="gini",
+        criterion="entropy",
         random_state=42
     ))
 ])
@@ -255,6 +256,54 @@ importance.to_csv(
 
 # plt.savefig("outputs/feature_importance.png")
 # plt.show()
+
+# ==========================================
+# Decision Tree Visualization
+# ==========================================
+
+classifier = model.named_steps["classifier"]
+
+feature_names = (
+    model.named_steps["preprocessor"]
+    .get_feature_names_out()
+)
+
+plt.figure(figsize=(28, 14))
+
+plot_tree(
+    classifier,
+    feature_names=feature_names,
+    class_names=[
+        "Low Risk",
+        "Moderate Risk",
+        "High Risk"
+    ],
+    filled=True,
+    rounded=True,
+    max_depth=3,
+    fontsize=8
+)
+
+plt.title("Decision Tree - First 3 Levels")
+
+plt.tight_layout()
+
+plt.savefig(
+    "outputs/decision_tree.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+plt.show()
+
+# نمایش اطلاعات درخت
+print("\n================================")
+print("DECISION TREE INFORMATION")
+print("================================")
+
+print("Tree Depth:", classifier.get_depth())
+print("Number of Leaves:", classifier.get_n_leaves())
+print("Number of Nodes:", classifier.tree_.node_count)
 
 # ==========================================
 # Save Test Predictions
