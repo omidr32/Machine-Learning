@@ -15,6 +15,7 @@ from sklearn.metrics import (
     confusion_matrix,
     ConfusionMatrixDisplay,
 )
+from sklearn.preprocessing import StandardScaler
 
 class KNNModel:
     
@@ -31,6 +32,7 @@ class KNNModel:
                 
         self.model = Pipeline([
             ("preprocessor", clone(preprocessor)),
+            ("scaler", StandardScaler()),
             ("classifier", KNeighborsClassifier(
                 n_neighbors = n_neighbors,
             )),

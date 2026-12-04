@@ -1,6 +1,7 @@
+from classes.VotingClassifier import VotingClassifierModel
 from classes.PreProcessing import PreProcessingModel
 from classes.DecisionTree import DecisionTreeModel
-from classes.RandomForestModel import RandomForestModel
+from classes.RandomForest import RandomForestModel
 from classes.LogisticRegression import LogisticRegressionModel
 from classes.KNN import KNNModel
 
@@ -12,7 +13,7 @@ print("=====================")
 
 while True:
     
-    operation = input("Select a model: 1.DecisionTree 2.RandomForest 3.LogisticRegression 4.KNN 0.exit: ")
+    operation = input("Select a model: 1.DecisionTree 2.RandomForest 3.LogisticRegression 4.KNN 5.HardVoting 6.SoftVoting 0.exit: ")
     
     try:
         if int(operation) == 1:
@@ -81,6 +82,40 @@ while True:
                 data.X_test,
                 data.y_test
             )
+            
+        
+        elif int(operation) == 5:
+
+            voting_model = VotingClassifierModel(
+                preprocessor=data.preprocessor,
+                target_names=data.target_names,
+                output_dir="outputs/HardVoting",
+                voting="hard"
+            )
+
+            voting_model.run(
+                data.X_train,
+                data.y_train,
+                data.X_test,
+                data.y_test
+            )
+
+        elif int(operation) == 6:
+
+            voting_model = VotingClassifierModel(
+                preprocessor=data.preprocessor,
+                target_names=data.target_names,
+                output_dir="outputs/SoftVoting",
+                voting="soft"
+            )
+
+            voting_model.run(
+                data.X_train,
+                data.y_train,
+                data.X_test,
+                data.y_test
+            )
+
 
         elif int(operation) == 0:
             print("Goodbye!")

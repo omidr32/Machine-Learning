@@ -15,6 +15,7 @@ from sklearn.metrics import (
     confusion_matrix,
     ConfusionMatrixDisplay,
 )
+from sklearn.preprocessing import StandardScaler
 
 class LogisticRegressionModel:
     
@@ -33,6 +34,7 @@ class LogisticRegressionModel:
                 
         self.model = Pipeline([
             ("preprocessor", clone(preprocessor)),
+            ("scaler", StandardScaler()),
             ("classifier", LogisticRegression(
                 C = C,
                 solver = solver,
