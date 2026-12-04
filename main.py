@@ -1,6 +1,7 @@
 from classes.PreProcessing import PreProcessingModel
 from classes.DecisionTree import DecisionTreeModel
 from classes.RandomForestModel import RandomForestModel
+from classes.LogisticRegression import LogisticRegressionModel
 
 data = PreProcessingModel()
 
@@ -8,7 +9,7 @@ print("=====================")
 
 while True:
     
-    operation = input("Select a model: 1.DecisionTree 2.RandomForest 0.exit: ")
+    operation = input("Select a model: 1.DecisionTree 2.RandomForest 3.LogisticRegression 0.exit: ")
     
     try:
         if int(operation) == 1:
@@ -46,6 +47,22 @@ while True:
                 data.y_test
             )
             
+        elif int(operation) == 3:
+            lr_model = LogisticRegressionModel(
+                preprocessor=data.preprocessor,
+                target_names=data.target_names,
+                output_dir="outputs/LogisticRegression",
+                C = 1,
+                solver = 'lbfgs',
+                random_state=42,
+            )
+
+            lr_model.run(
+                data.X_train,
+                data.y_train,
+                data.X_test,
+                data.y_test
+            )
         
         elif int(operation) == 0:
             print("Goodbye!")
