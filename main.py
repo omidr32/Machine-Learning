@@ -2,6 +2,9 @@ from classes.PreProcessing import PreProcessingModel
 from classes.DecisionTree import DecisionTreeModel
 from classes.RandomForestModel import RandomForestModel
 from classes.LogisticRegression import LogisticRegressionModel
+from classes.KNN import KNNModel
+
+from sklearn.model_selection import GridSearchCV, StratifiedKFold
 
 data = PreProcessingModel()
 
@@ -9,7 +12,7 @@ print("=====================")
 
 while True:
     
-    operation = input("Select a model: 1.DecisionTree 2.RandomForest 3.LogisticRegression 0.exit: ")
+    operation = input("Select a model: 1.DecisionTree 2.RandomForest 3.LogisticRegression 4.KNN 0.exit: ")
     
     try:
         if int(operation) == 1:
@@ -63,7 +66,22 @@ while True:
                 data.X_test,
                 data.y_test
             )
-        
+            
+        elif int(operation) == 4:
+            knn_model = KNNModel(
+                preprocessor=data.preprocessor,
+                target_names=data.target_names,
+                output_dir="outputs/KNN",
+                n_neighbors = 9,
+            )
+
+            knn_model.run(
+                data.X_train,
+                data.y_train,
+                data.X_test,
+                data.y_test
+            )
+
         elif int(operation) == 0:
             print("Goodbye!")
             break
