@@ -23,7 +23,7 @@ class DecisionTreeModel:
         self, 
         preprocessor, 
         target_names, 
-        output_dir="outputs/RandomForest", 
+        output_dir="outputs/DecisionTree", 
         criterion="entropy", 
         random_state=42,
     ):

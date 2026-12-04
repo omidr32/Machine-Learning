@@ -52,7 +52,7 @@ while True:
                 preprocessor=data.preprocessor,
                 target_names=data.target_names,
                 output_dir="outputs/LogisticRegression",
-                C = 1,
+                C = 0.1,
                 solver = 'lbfgs',
                 random_state=42,
             )
