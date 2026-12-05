@@ -37,6 +37,9 @@ class VotingClassifierModel:
                 ("preprocessor", clone(preprocessor)),
                 ("classifier", DecisionTreeClassifier(
                     criterion="entropy",
+                    max_depth=12,
+                    min_samples_split=5,
+                    min_samples_leaf=2,
                     random_state=42
                 ))
             ])),
@@ -44,10 +47,12 @@ class VotingClassifierModel:
             ("random_forest", Pipeline([
                 ("preprocessor", clone(preprocessor)),
                 ("classifier", RandomForestClassifier(
-                    n_estimators=300,
+                    n_estimators=200,
+                    max_depth=None,
+                    min_samples_leaf=1,
                     criterion="gini",
                     random_state=42,
-                    n_jobs=-1
+                    n_jobs=2
                 ))
             ])),
 
@@ -55,17 +60,20 @@ class VotingClassifierModel:
                 ("preprocessor", clone(preprocessor)),
                 ("scaler", StandardScaler()),
                 ("classifier", LogisticRegression(
-                    C=0.1,
+                    C=1,
+                    class_weight=None,
                     solver="lbfgs",
                     random_state=42,
-                    max_iter=1000
+                    max_iter=25000
                 ))
             ]))
         ]
 
         self.model = VotingClassifier(
             estimators=estimators,
-            voting=voting
+            voting=voting,
+            weights=[2, 2, 1] if voting == "soft" else None,
+            n_jobs=1
         )
         
     def train(self, X_train, y_train):

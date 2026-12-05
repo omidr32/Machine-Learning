@@ -5,9 +5,6 @@ from classes.LogisticRegression import LogisticRegressionModel
 from classes.KNN import KNNModel
 from classes.VotingClassifier import VotingClassifierModel
 
-from sklearn.model_selection import cross_validate, StratifiedKFold
-import numpy as np
-
 data = PreProcessingModel()
 
 print("=====================")
@@ -84,7 +81,6 @@ while True:
                 data.y_test
             )
             
-        
         elif int(operation) == 5:
 
             voting_model = VotingClassifierModel(
@@ -108,42 +104,6 @@ while True:
                 target_names=data.target_names,
                 output_dir="outputs/SoftVoting",
                 voting="soft"
-            )
-            
-            cv = StratifiedKFold(
-                n_splits=5,
-                shuffle=True,
-                random_state=42
-            )
-
-            cv_results = cross_validate(
-                estimator=voting_model.model,
-                X=data.X_train,
-                y=data.y_train,
-                cv=cv,
-                scoring={
-                    "accuracy": "accuracy",
-                    "f1_macro": "f1_macro"
-                },
-                n_jobs=-1,
-                return_train_score=True
-            )
-
-            print("\nSoft Voting Cross Validation")
-            print("-" * 40)
-
-            print(
-                f"Accuracy: {cv_results['test_accuracy'].mean():.4f}"
-                f" +/- {cv_results['test_accuracy'].std():.4f}"
-            )
-
-            print(
-                f"Macro F1: {cv_results['test_f1_macro'].mean():.4f}"
-                f" +/- {cv_results['test_f1_macro'].std():.4f}"
-            )
-
-            print(
-                f"Train Accuracy: {cv_results['train_accuracy'].mean():.4f}"
             )
 
             voting_model.run(
