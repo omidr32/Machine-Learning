@@ -16,7 +16,7 @@ class PreProcessingModel:
         # Load Dataset
         # ==========================================
 
-        self.df = pd.read_csv("mental_health_risk_dataset.csv")
+        self.df = pd.read_csv("data/mental_health_risk_dataset.csv")
 
         print("Dataset Shape:", self.df.shape)
 

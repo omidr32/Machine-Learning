@@ -1,0 +1,5 @@
+﻿Model,Best Parameters,CV Folds,Scoring,Best CV Macro F1
+Decision Tree,"{'classifier__max_depth': 12, 'classifier__min_samples_leaf': 2, 'classifier__min_samples_split': 5}",5,Macro F1,0.991002826342271
+Random Forest,"{'classifier__max_depth': None, 'classifier__min_samples_leaf': 1, 'classifier__n_estimators': 200}",3,Macro F1,0.9366483262997476
+Logistic Regression,"{'classifier__C': 1, 'classifier__class_weight': None}",3,Macro F1,0.7289284200416349
+Soft Voting,"Weights=[2, 2, 1]",3,Macro F1,0.9871951019026173
