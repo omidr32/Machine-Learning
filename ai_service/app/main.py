@@ -134,6 +134,19 @@ def predict(payload: PredictionRequest):
             "probability": round(scores.get(class_code, 0.0), 6),
         })
 
+    target_series = get_dataset()["mental_health_risk"]
+    class_counts = target_series.value_counts().to_dict()
+    class_distribution = []
+    for class_code in sorted(CLASS_LABELS):
+        count = int(class_counts.get(class_code, 0))
+        class_distribution.append({
+            "code": class_code,
+            "label": CLASS_LABELS[class_code]["en"],
+            "localized_label": CLASS_LABELS[class_code]["fa"],
+            "count": count,
+            "frequency": round(count / len(target_series), 6),
+        })
+
     return {
         "prediction": {
             "code": code,
@@ -141,6 +154,7 @@ def predict(payload: PredictionRequest):
             "localized_label": CLASS_LABELS[code]["fa"],
         },
         "probabilities": probability_rows,
+        "class_distribution": class_distribution,
         "model": {
             "name": "Soft Voting Classifier",
             "weights": {"Decision Tree": 2, "Random Forest": 2, "Logistic Regression": 1},

@@ -1,0 +1,21 @@
+# Python
+**/.venv/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/ai_service/models/*.joblib
+
+# Laravel
+laravel/vendor/
+laravel/.env
+laravel/.phpunit.cache/
+laravel/storage/framework/cache/data/*
+laravel/storage/framework/sessions/*
+laravel/storage/framework/views/*
+laravel/storage/logs/*.log
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
